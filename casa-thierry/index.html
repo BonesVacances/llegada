@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Xalet El Tarter</title>
 <meta property="og:type" content="website">
@@ -450,7 +451,7 @@ function home(){
   document.getElementById('t-hello').textContent=UI.hello[L];
   document.getElementById('t-help').textContent=UI.help[L];
   document.getElementById('t-bye').textContent=UI.bye[L];
-  document.documentElement.lang=L;
+  document.documentElement.lang=L;document.documentElement.setAttribute('translate','no');document.body.setAttribute('translate','no');
   document.getElementById('langs').innerHTML=LANGS.map(([c,n])=>`<button data-l="${c}" aria-pressed="${c===L}">${n}</button>`).join('');
   const gs=['arr','relax','heat','kit','fun','house'];
   document.getElementById('groups').innerHTML=gs.map(g=>`<section class="group"><h2>${UI.g[g][L]}</h2><div class="grid">${S.filter(s=>s.g===g&&!(PROD&&s.pend)).map(s=>`<a class="tile${s.big?' big':''}" href="#${s.id}">${svg(s.ic)}<span>${s.t[L]}<small>${s.s[L]}</small></span></a>`).join('')}</div></section>`).join('');
