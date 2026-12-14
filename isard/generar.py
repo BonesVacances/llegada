@@ -7,7 +7,9 @@ hoja INFO PROPIEDADES y los libritos de cada piso (Canva / PDF en Drive).
 El código de la cerradura del piso NO va nunca aquí (regla de Aida).
 Idiomas: los 5 del librito (CA, ES, EN, FR, PT), Aida 14 dic 2026.
 """
-import json, pathlib, html, base64
+import json, pathlib, html, base64, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import variantes
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 PLANTILLA = (pathlib.Path(__file__).parent / "plantilla.html").read_text(encoding="utf-8")
@@ -31,6 +33,42 @@ PISOS = {
         electro=["placa", "horno", "lavadora", "micro", "lavavajillas", "cafetera",
                  "hervidor", "tostadora", "batidora", "exprimidor", "tv"],
     ),
+    "a12": dict(nombre="Isard A12", hut="HUT1-008418", bloque="A", planta="1", puerta="2",
+        video="https://youtu.be/QFdDrT9xUJM", descarga="https://drive.google.com/drive/folders/17dOnNhWpnW7iiVohSoCFbVruko3riz0-?usp=sharing",
+        plaza="", taquilla="6", taq_codigo="4133", wifi=('AT-7212', 'UUD2K7RRFV'), lavadora="Whirlpool",
+        apartamento=['calefaccion', 'cocina'], electro=['placa', 'horno', 'lavadora', 'micro', 'lavavajillas', 'cafetera', 'hervidor', 'tostadora', 'exprimidor'], box='49'),
+    "b01": dict(nombre="Isard B01", hut="HUT1-008351", bloque="B", planta="0", puerta="1",
+        video="https://youtu.be/Gk1IYfsTR7I", descarga="https://drive.google.com/drive/folders/1K1jgWKW1R3HV4Tmw9K_9JTXQGKouoI23?usp=sharing",
+        plaza="10", taquilla="9", taq_codigo="4333", wifi=('BonesVacances', 'andorra123'), lavadora="Beko",
+        apartamento=['calefaccion', 'ventilador', 'sofa', 'cocina'], electro=['placa', 'horno', 'lavadora', 'micro', 'lavavajillas', 'cafetera', 'hervidor', 'tostadora', 'batidora', 'exprimidor', 'tv']),
+    "b02": dict(nombre="Isard B02", hut="HUT1-008347", bloque="B", planta="0", puerta="2",
+        video="https://youtube.com/shorts/bqMqx9VPMzU", descarga="https://drive.google.com/drive/folders/18RgwhTSP5w5lurvuJ-DMp8mLG82WjGC7?usp=sharing",
+        plaza="7", taquilla="1", taq_codigo="3241", wifi=('BonesVacances', 'andorra123'), lavadora="Beko",
+        apartamento=['calefaccion', 'ventilador', 'sofa', 'cocina'], electro=['placa', 'horno', 'lavadora', 'micro', 'lavavajillas', 'cafetera', 'hervidor', 'tostadora', 'batidora', 'exprimidor', 'tv']),
+    "b11": dict(nombre="Isard B11", hut="HUT1-008348", bloque="B", planta="1", puerta="1",
+        video="https://youtube.com/shorts/dFrpwMgItog", descarga="https://drive.google.com/drive/folders/1BLJw9g-WIOECdtNguL3TX54Jqx6PztoG?usp=drive_link",
+        plaza="2", taquilla="2", taq_codigo="1143", wifi=('BonesVacances', 'andorra123'), lavadora="Beko",
+        apartamento=['calefaccion', 'ventilador', 'cocina'], electro=['placa', 'horno', 'lavadora', 'micro', 'lavavajillas', 'cafetera', 'hervidor', 'tostadora', 'batidora', 'exprimidor', 'tv']),
+    "b13": dict(nombre="Isard B13", hut="HUT1-008349", bloque="B", planta="1", puerta="3",
+        video="https://youtu.be/ROhv19wVQC4", descarga="https://drive.google.com/drive/folders/1X4ia0APuYpj2cjYPBqy9XM1dh9DH6X43?usp=drive_link",
+        plaza="5", taquilla="5", taq_codigo="4213", wifi=('BonesVacances', 'andorra123'), lavadora="Beko",
+        apartamento=['calefaccion', 'ventilador', 'pufs', 'cocina'], electro=['placa', 'horno', 'lavadora', 'micro', 'lavavajillas', 'cafetera', 'hervidor', 'tostadora', 'batidora', 'exprimidor', 'tv']),
+    "b16": dict(nombre="Isard B16", hut="HUT1-008350", bloque="B", planta="1", puerta="6",
+        video="https://youtube.com/shorts/l-YvfRv3i7g?feature=share", descarga="https://drive.google.com/drive/folders/1h9n97_yfw0ienvWlSnDCrODE2GRZxafm?usp=drive_link",
+        plaza="3", taquilla="3", taq_codigo="4221", wifi=('BonesVacances', 'andorra123'), lavadora="Beko",
+        apartamento=['calefaccion', 'ventilador', 'sofa', 'cocina'], electro=['placa', 'horno', 'lavadora', 'micro', 'lavavajillas', 'cafetera', 'hervidor', 'tostadora', 'batidora', 'exprimidor', 'tv']),
+    "b25": dict(nombre="Isard B25", hut="HUT1-008359", bloque="B", planta="2", puerta="5",
+        video="https://youtu.be/pCN863WP4D0", descarga="https://drive.google.com/drive/folders/19-uJW6PHweze5eaBtkKoXeKTsIPE4HSf?usp=drive_link",
+        plaza="9", taquilla="8", taq_codigo="4342", wifi=('BonesVacances', 'andorra123'), lavadora="Beko",
+        apartamento=['calefaccion', 'ventilador', 'sofa', 'cocina'], electro=['placa', 'horno', 'lavadora', 'micro', 'lavavajillas', 'cafetera', 'hervidor', 'tostadora', 'batidora', 'exprimidor', 'tv']),
+    "b32": dict(nombre="Isard B32", hut="HUT1-008411", bloque="B", planta="3", puerta="2",
+        video="https://youtu.be/8G-MP8l8jHM", descarga="https://drive.google.com/drive/folders/1bRSb2FnM9N_sQ0LWfS75p5UOu8PXJcip?usp=sharing",
+        plaza="", taquilla="7", taq_codigo="2343", wifi=('BonesVacances', 'andorra123'), lavadora="AEG",
+        apartamento=['calefaccion', 'ventilador', 'cocina'], electro=['placa', 'horno', 'lavadora', 'secadora', 'micro', 'lavavajillas', 'cafetera', 'hervidor', 'tostadora', 'exprimidor', 'batidora'], box='43', cargador=True, marcas={'hervidor': 'Breville', 'tostadora': 'Moulinex', 'exprimidor': 'Create', 'batidora': 'Vitamix'}),
+    "c12": dict(nombre="Isard C12", hut="HUT1-008356", bloque="C", planta="1", puerta="2",
+        video="https://youtube.com/shorts/PmRUi7QV-Xc?feature=share", descarga="https://drive.google.com/drive/folders/16oc1XRP58gSRn3uNpgifKkdeHvadVz1d?usp=drive_link",
+        plaza="4", taquilla="4", taq_codigo="2313", wifi=('BonesVacances', 'andorra123'), lavadora="Beko",
+        apartamento=['calefaccion', 'ventilador', 'sofa', 'cocina'], electro=['placa', 'horno', 'lavadora', 'micro', 'lavavajillas', 'cafetera', 'hervidor', 'tostadora', 'batidora', 'exprimidor', 'tv']),
 }
 
 # ---------------------------------------------------------------- piezas
@@ -52,7 +90,7 @@ def CHK(a): return '<ol class="chk">' + "".join(
 ICON = dict(llegada="pin", codigos="key", wifi="wifi", parking="car", spa="spa", ski="ski", basura="trash",
             calefaccion="heat", ventilador="fan", pufs="bed", cocina="kitchen", placa="hob", horno="oven",
             lavadora="wash", micro="micro", lavavajillas="dish", cafetera="coffee", hervidor="kettle",
-            tostadora="toast", batidora="blend", exprimidor="juice", tv="tv", salida="door", normas="rules",
+            tostadora="toast", secadora="wash", sofa="bed", batidora="blend", exprimidor="juice", tv="tv", salida="door", normas="rules",
             limpieza="broom", telefonos="phone", recomendaciones="star", reclamaciones="book")
 
 # ---------------------------------------------------------------- textos por idioma
@@ -575,6 +613,7 @@ def generar(clave, d):
     datos = {}
     for code, _, fn in IDIOMAS:
         U, F = fn(d)
+        variantes.aplicar(code, d, F, dict(C=C, P=P, UL=UL, OL=OL, AV=AV, NOTE=NOTE))
         datos[code] = dict(
             ui={k: v for k, v in U.items() if k != "groups"},
             groups=[[U["groups"][i], ks] for i, ks in enumerate(GRUPOS(d))],
