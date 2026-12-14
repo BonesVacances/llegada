@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>@@NOMBRE@@ · Bones Vacances</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bones Vacances">
+<meta property="og:title" content="@@NOMBRE@@ · Bones Vacances">
+<meta property="og:description" content="Tu llegada · La teva arribada · Your arrival · Votre arrivée · A tua chegada">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Outfit:wght@300;400;500;600&display=swap">
+<!-- Generada con isard/generar.py: no editar a mano, cambiar el generador y volver a generar. -->
+<style>
+/* Página de llegada + librito de Isard D01. Mismo estilo que la de Casa Thierry (guía de marca BV):
+   blanco roto de fondo, verde pizarra, camel para detalles, arena para líneas.
+   Títulos Cormorant Garamond, texto Outfit. Cada cosa del piso es un botón que abre su ficha. */
+:root{color-scheme:light dark;--bg:light-dark(#EFEDE8,#262a26);--ink:light-dark(#474D46,#ECE7DE);--soft:light-dark(#6a6d64,#c3bbae);--card:light-dark(#ffffff,#323832);--line:light-dark(#D6CABA,#4a514a);--camel:#B89B7E;--verde:#474D46;--roto:#EFEDE8}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,Arial,sans-serif;margin:0;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2,h3,.hrs .t{font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.05;margin:0}
+.top{background:var(--verde);color:var(--roto)}
+.toprow{display:flex;align-items:center;gap:14px;padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
+.toprow img{width:52px;height:52px;filter:brightness(0) invert(94%) sepia(6%) saturate(180%)}
+.toprow h1{font-size:clamp(36px,8vw,52px)}
+.toprow p{margin:2px 0 0;font-size:14px;opacity:.85}
+.hello{padding-block:22px 6px}
+.hello p{margin:0;color:var(--soft);max-width:60ch}
+.call{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-top:16px}
+.call b{font-size:20px;font-weight:500;white-space:nowrap}
+.call small{display:block;font-size:14px;color:var(--soft)}
+.btn{display:inline-block;background:var(--verde);color:var(--roto);text-decoration:none;border-radius:99px;padding:10px 18px;font-weight:500}
+.group{padding-block:22px 0}
+.group h2{font-size:26px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:112px;color:var(--ink);font:500 16px/1.25 Outfit,sans-serif;cursor:pointer;text-decoration:none}
+.tile:hover{border-color:var(--camel)}
+.tile:active{transform:scale(.98)}
+.tile:focus-visible,.back:focus-visible,.btn:focus-visible{outline:2px solid var(--camel);outline-offset:3px}
+.tile svg{width:30px;height:30px;color:var(--camel)}
+.tile small{display:block;font-weight:400;font-size:13px;color:var(--soft);margin-top:3px}
+.tile.big{grid-column:1/-1;flex-direction:row;align-items:center;background:var(--verde);color:var(--roto);border:none;min-height:0}
+.tile.big svg{color:var(--roto);width:36px;height:36px}
+.tile.big small{color:color-mix(in srgb,var(--roto) 80%,transparent)}
+.foot{padding-block:36px 48px;color:var(--soft);font-size:14px}
+.foot .mano{font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--ink);display:block;margin-bottom:6px}
+#ficha{padding-block:calc(env(safe-area-inset-top,0px) + 14px) 56px}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 16px 8px 12px;font:500 15px Outfit,sans-serif;cursor:pointer;min-height:42px}
+.back svg{width:18px;height:18px}
+.fhead{display:flex;align-items:center;gap:14px;margin:22px 0 18px}
+.fhead svg{width:42px;height:42px;color:var(--camel);flex:none}
+.fhead h2{font-size:clamp(32px,7vw,46px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{margin:0}.card p+p{margin-top:8px}
+.card ul{padding-left:1.15em;margin:0}.card li{margin:4px 0}.card li::marker{color:var(--camel)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-left:38px;margin:10px 0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--camel);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.hrs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.hrs>div{border-radius:18px;padding:16px 14px 14px;text-align:center;background:var(--card);border:1px solid var(--line)}
+.hrs>div:first-child{background:var(--verde);color:var(--roto);border:none}
+.hrs b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.hrs .t{font-family:"Cormorant Garamond",serif;font-size:clamp(34px,10vw,50px);line-height:1;font-weight:500;margin-top:4px}
+.hrs small{font-size:14px;opacity:.85}
+table{width:100%;border-collapse:collapse}
+td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.code{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:18px}
+.avis{background:color-mix(in srgb,var(--camel) 18%,var(--card));border:1px solid color-mix(in srgb,var(--camel) 45%,transparent);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.avis b{display:block;font-weight:500;margin-bottom:2px}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.chk li{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chk .tx{flex:1;line-height:1.3}.chk .tx b{display:block;font-weight:500}.chk .tx small{color:var(--soft);font-size:14px}
+.chk .bx{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center}
+.chk .bx svg{width:16px;height:16px;opacity:0;color:#fff}
+.chk li.ok{border-color:color-mix(in srgb,var(--verde) 35%,transparent)}
+.chk li.ok .bx{background:var(--verde);border-color:var(--verde)}.chk li.ok .bx svg{opacity:1}
+.chk li.ok .tx b{text-decoration:line-through;text-decoration-color:var(--camel)}
+.card a:not(.btn),.note a{color:inherit;text-decoration-color:var(--camel);text-underline-offset:3px}
+.note{border-left:3px solid var(--camel);padding-left:12px;color:var(--soft);margin:14px 0}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:104px;padding:14px}}
+.langs{display:flex;gap:6px;flex-wrap:wrap;padding-block:14px 20px}
+.langs button{font:500 14px Outfit,sans-serif;color:var(--roto);background:transparent;border:1px solid color-mix(in srgb,var(--roto) 45%,transparent);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--roto);color:var(--verde);border-color:var(--roto)}
+.langs button:focus-visible{outline:2px solid var(--camel);outline-offset:3px}
+.bt{margin-top:12px}.card .bt+p{margin-top:10px}
+.nc{font-weight:400;white-space:normal;font-size:15px;line-height:1.35;display:block}
+</style>
+</head>
+<body>
+<div id="home">
+  <header class="top">
+    <div class="wrap pad">
+      <div class="toprow"><img src="@@LOGO@@" alt="Bones Vacances"><div><h1>@@NOMBRE@@</h1><p id="t-sub"></p></div></div>
+      <div class="langs" id="langs"></div>
+    </div>
+  </header>
+  <main class="wrap pad">
+    <div class="hello"><p id="t-hello"></p>
+      <div class="call"><div><small id="t-help"></small><b>+376 662 217</b></div><a class="btn" href="https://wa.me/376662217">WhatsApp</a></div>
+    </div>
+    <div id="groups"></div>
+    <div class="foot"><span class="mano" id="t-bye"></span>Bones Vacances · <span id="t-addr"></span> · @@HUT@@</div>
+  </main>
+</div>
+<div id="ficha" class="wrap pad" hidden></div>
+<script>
+{
+const IC={
+ key:'<path d="M14 10a4 4 0 1 1-1.2-2.9L21 15v3h-3v-2h-2v-2h-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+ pin:'<g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></g>',
+ car:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3Z"/><circle cx="7.5" cy="13" r=".8" fill="currentColor"/><circle cx="16.5" cy="13" r=".8" fill="currentColor"/></g>',
+ wifi:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9a13 13 0 0 1 18 0"/><path d="M6 12.5a8.5 8.5 0 0 1 12 0"/><path d="M9 16a4 4 0 0 1 6 0"/></g><circle cx="12" cy="19" r="1.3" fill="currentColor"/>',
+ play:'<g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4Z" fill="currentColor"/></g>',
+ spa:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><ellipse cx="12" cy="16" rx="9" ry="3.5"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="8" r="1.2"/><circle cx="12" cy="12" r=".8"/></g>',
+ ski:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 20l16-6"/><circle cx="15" cy="5" r="1.6"/><path d="M8 17l3-6 4 2 2 4M11 11l2-3"/></g>',
+ trash:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></g>',
+ heat:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 20h16"/><path d="M8 16q-2-3 0-6t0-6M12 16q-2-3 0-6t0-6M16 16q-2-3 0-6t0-6"/></g>',
+ fan:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="1.8"/><path d="M12 10.2C11 6 13 3 16 4s1 5-2.5 7M13.8 12.5c4 .8 6.5 3.2 5 5.8s-5.3.3-6.6-3.5M10.3 13c-2.7 3-6.3 3.8-7.3 1s2.3-4.6 6.1-3.8"/></g>',
+ bed:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></g>',
+ kitchen:'<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 7h1M12 14h4"/></g>',
+ hob:'<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="3"/><circle cx="16" cy="10" r="2.2"/><circle cx="12" cy="16" r="1.8"/></g>',
+ oven:'<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 8h18"/><rect x="6" y="11" width="12" height="7" rx="1"/></g>',
+ wash:'<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M7 5.5h3"/></g>',
+ micro:'<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><rect x="5" y="8" width="10" height="8" rx="1"/><circle cx="18.5" cy="9.5" r="1"/><circle cx="18.5" cy="14" r="1"/></g>',
+ dish:'<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 7h16"/><circle cx="12" cy="14" r="4"/></g>',
+ coffee:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2"/><path d="M8 3v3M12 3v3"/></g>',
+ kettle:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h11l-1-11H7Z"/><path d="M8 9V7a4 4 0 0 1 8 0v2M17 11l3-2v4l-3 2"/></g>',
+ toast:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="9" width="18" height="11" rx="3"/><path d="M8 9V5h3v4M13 9V5h3v4"/></g>',
+ blend:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 3h10l-2 11H9Z"/><rect x="7" y="14" width="10" height="7" rx="1.5"/><circle cx="12" cy="17.5" r="1"/></g>',
+ juice:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 13h16"/><path d="M7 13a5 5 0 0 1 10 0"/><path d="M6 13l2 7h8l2-7"/></g>',
+ tv:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M8 21h8"/></g>',
+ rules:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 3h10l4 4v14H5Z"/><path d="M8 11h8M8 15h8M8 7h4"/></g>',
+ broom:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3l-3 9"/><path d="M7 12h8l2 9H5Z"/><path d="M9 16v5M13 16v5"/></g>',
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+ door:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M14 3H6v18h8"/><path d="M11 12h10M18 9l3 3-3 3"/></g>',
+ book:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19a2 2 0 0 1 2-2h13v4H6a2 2 0 0 1-2-2"/></g>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+ left:'<path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const LANGS=@@LANGS@@;
+const D=@@DATOS@@;
+const KEY='bv-@@CLAVE@@-chk';
+let L;
+try{L=localStorage.getItem('bv-lang')}catch(e){}
+if(!D[L]){L=(navigator.language||'es').slice(0,2);if(!D[L])L='es'}
+const home=document.getElementById('home'),fi=document.getElementById('ficha');
+let lastY=0;
+function render(){
+ const d=D[L];document.documentElement.lang=L;
+ document.getElementById('langs').innerHTML=LANGS.map(([c,n])=>`<button type="button" data-l="${c}" aria-pressed="${c===L}">${n}</button>`).join('');
+ for(const k of ['sub','hello','help','bye','addr'])document.getElementById('t-'+k).textContent=d.ui[k];
+ document.getElementById('groups').innerHTML=d.groups.map(([h,ks])=>`<section class="group"><h2>${h}</h2><div class="grid">${ks.map(k=>{const f=d.f[k];return `<a class="tile${k==='llegada'?' big':''}" href="#${k}">${svg(f.i)}<span>${f.t}<small>${f.s}</small></span></a>`}).join('')}</div></section>`).join('');
+ show();
+}
+document.getElementById('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;try{localStorage.setItem('bv-lang',L)}catch(x){}render()});
+function show(){
+ const d=D[L],k=location.hash.slice(1),f=d.f[k];
+ if(f){
+  if(!home.hidden)lastY=scrollY;
+  const extra=['salida','telefonos','codigos','wifi'].includes(k)?'':`<p class="note">${d.ui.dudas}</p>`;
+  fi.innerHTML=`<button class="back" type="button">${svg('left')} ${d.ui.back}</button><div class="fhead">${svg(f.i)}<h2>${f.t}</h2></div>${f.b.replaceAll('@check@',svg('check'))}${extra}`;
+  fi.querySelector('.back').onclick=()=>{history.pushState('','',location.pathname+location.search);show()};
+  home.hidden=true;fi.hidden=false;scrollTo(0,0);
+  const chk=fi.querySelector('.chk');
+  if(chk){
+   let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+   chk.querySelectorAll('li').forEach(li=>{
+    const n=+li.dataset.n;
+    const set=v=>{li.classList.toggle('ok',v);li.setAttribute('aria-checked',v)};
+    set(saved.includes(n));
+    const tog=()=>{const s=new Set(saved);s.has(n)?s.delete(n):s.add(n);saved=[...s];try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}set(s.has(n))};
+    li.onclick=tog;li.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tog()}};
+   });
+  }
+ }else{fi.hidden=true;home.hidden=false;scrollTo(0,lastY)}
+}
+addEventListener('hashchange',show);
+render();
+}
+</script>
+</body>
+</html>
