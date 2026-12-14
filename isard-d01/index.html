@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Isard D01 · Bones Vacances</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bones Vacances">
+<meta property="og:title" content="Isard D01 · Bones Vacances">
+<meta property="og:description" content="Tu llegada y la guía del apartamento">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Outfit:wght@300;400;500;600&display=swap">
+<style>
+/* Página de llegada + librito de Isard D01. Mismo estilo que la de Casa Thierry (guía de marca BV):
+   blanco roto de fondo, verde pizarra, camel para detalles, arena para líneas.
+   Títulos Cormorant Garamond, texto Outfit. Cada cosa del piso es un botón que abre su ficha. */
+:root{color-scheme:light dark;--bg:light-dark(#EFEDE8,#262a26);--ink:light-dark(#474D46,#ECE7DE);--soft:light-dark(#6a6d64,#c3bbae);--card:light-dark(#ffffff,#323832);--line:light-dark(#D6CABA,#4a514a);--camel:#B89B7E;--verde:#474D46;--roto:#EFEDE8}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,Arial,sans-serif;margin:0;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2,h3,.hrs .t{font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.05;margin:0}
+.top{background:var(--verde);color:var(--roto)}
+.toprow{display:flex;align-items:center;gap:14px;padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:22px}
+.toprow img{width:52px;height:52px;filter:brightness(0) invert(94%) sepia(6%) saturate(180%)}
+.toprow h1{font-size:clamp(36px,8vw,52px)}
+.toprow p{margin:2px 0 0;font-size:14px;opacity:.85}
+.hello{padding-block:22px 6px}
+.hello p{margin:0;color:var(--soft);max-width:60ch}
+.call{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-top:16px}
+.call b{font-size:20px;font-weight:500;white-space:nowrap}
+.call small{display:block;font-size:14px;color:var(--soft)}
+.btn{display:inline-block;background:var(--verde);color:var(--roto);text-decoration:none;border-radius:99px;padding:10px 18px;font-weight:500}
+.group{padding-block:22px 0}
+.group h2{font-size:26px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:112px;color:var(--ink);font:500 16px/1.25 Outfit,sans-serif;cursor:pointer;text-decoration:none}
+.tile:hover{border-color:var(--camel)}
+.tile:active{transform:scale(.98)}
+.tile:focus-visible,.back:focus-visible,.btn:focus-visible{outline:2px solid var(--camel);outline-offset:3px}
+.tile svg{width:30px;height:30px;color:var(--camel)}
+.tile small{display:block;font-weight:400;font-size:13px;color:var(--soft);margin-top:3px}
+.tile.big{grid-column:1/-1;flex-direction:row;align-items:center;background:var(--verde);color:var(--roto);border:none;min-height:0}
+.tile.big svg{color:var(--roto);width:36px;height:36px}
+.tile.big small{color:color-mix(in srgb,var(--roto) 80%,transparent)}
+.foot{padding-block:36px 48px;color:var(--soft);font-size:14px}
+.foot .mano{font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--ink);display:block;margin-bottom:6px}
+#ficha{padding-block:calc(env(safe-area-inset-top,0px) + 14px) 56px}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 16px 8px 12px;font:500 15px Outfit,sans-serif;cursor:pointer;min-height:42px}
+.back svg{width:18px;height:18px}
+.fhead{display:flex;align-items:center;gap:14px;margin:22px 0 18px}
+.fhead svg{width:42px;height:42px;color:var(--camel);flex:none}
+.fhead h2{font-size:clamp(32px,7vw,46px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{margin:0}.card p+p{margin-top:8px}
+.card ul{padding-left:1.15em;margin:0}.card li{margin:4px 0}.card li::marker{color:var(--camel)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-left:38px;margin:10px 0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--camel);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.hrs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.hrs>div{border-radius:18px;padding:16px 14px 14px;text-align:center;background:var(--card);border:1px solid var(--line)}
+.hrs>div:first-child{background:var(--verde);color:var(--roto);border:none}
+.hrs b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.hrs .t{font-family:"Cormorant Garamond",serif;font-size:clamp(34px,10vw,50px);line-height:1;font-weight:500;margin-top:4px}
+.hrs small{font-size:14px;opacity:.85}
+table{width:100%;border-collapse:collapse}
+td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.code{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:18px}
+.avis{background:color-mix(in srgb,var(--camel) 18%,var(--card));border:1px solid color-mix(in srgb,var(--camel) 45%,transparent);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.avis b{display:block;font-weight:500;margin-bottom:2px}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.chk li{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chk .tx{flex:1;line-height:1.3}.chk .tx b{display:block;font-weight:500}.chk .tx small{color:var(--soft);font-size:14px}
+.chk .bx{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center}
+.chk .bx svg{width:16px;height:16px;opacity:0;color:#fff}
+.chk li.ok{border-color:color-mix(in srgb,var(--verde) 35%,transparent)}
+.chk li.ok .bx{background:var(--verde);border-color:var(--verde)}.chk li.ok .bx svg{opacity:1}
+.chk li.ok .tx b{text-decoration:line-through;text-decoration-color:var(--camel)}
+.card a:not(.btn),.note a{color:inherit;text-decoration-color:var(--camel);text-underline-offset:3px}
+.note{border-left:3px solid var(--camel);padding-left:12px;color:var(--soft);margin:14px 0}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:104px;padding:14px}}
+</style>
+</head>
+<body>
+<div id="home">
+  <header class="top">
+    <div class="wrap pad">
+      <div class="toprow"><img src="logo.png" alt="Bones Vacances"><div><h1>Isard D01</h1><p>El Tarter · Tu llegada y la guía del apartamento</p></div></div>
+    </div>
+  </header>
+  <main class="wrap pad">
+    <div class="hello"><p>¡Hola! Aquí tienes todo lo que necesitas para llegar y para estar a gusto en el apartamento. Pulsa en cada botón para ver los detalles.</p>
+      <div class="call"><div><small>¿Alguna duda? Escríbenos</small><b>+376 662 217</b></div><a class="btn" href="https://wa.me/376662217">WhatsApp</a></div>
+    </div>
+    <div id="groups"></div>
+    <div class="foot"><span class="mano">¡Disfruta mucho de Andorra!</span>Bones Vacances · Camí Pont del Tarter 5, ISARD Home Residences, Bloque D, Planta 0, Puerta 1 · AD100 El Tarter · HUT1-008358</div>
+  </main>
+</div>
+<div id="ficha" class="wrap pad" hidden></div>
+
+<script>
+{
+const IC={
+ key:'<path d="M14 10a4 4 0 1 1-1.2-2.9L21 15v3h-3v-2h-2v-2h-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+ pin:'<g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></g>',
+ car:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3Z"/><circle cx="7.5" cy="13" r=".8" fill="currentColor"/><circle cx="16.5" cy="13" r=".8" fill="currentColor"/></g>',
+ wifi:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9a13 13 0 0 1 18 0"/><path d="M6 12.5a8.5 8.5 0 0 1 12 0"/><path d="M9 16a4 4 0 0 1 6 0"/></g><circle cx="12" cy="19" r="1.3" fill="currentColor"/>',
+ play:'<g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4Z" fill="currentColor"/></g>',
+ spa:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><ellipse cx="12" cy="16" rx="9" ry="3.5"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="8" r="1.2"/><circle cx="12" cy="12" r=".8"/></g>',
+ ski:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 20l16-6"/><circle cx="15" cy="5" r="1.6"/><path d="M8 17l3-6 4 2 2 4M11 11l2-3"/></g>',
+ trash:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></g>',
+ heat:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 20h16"/><path d="M8 16q-2-3 0-6t0-6M12 16q-2-3 0-6t0-6M16 16q-2-3 0-6t0-6"/></g>',
+ fan:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="1.8"/><path d="M12 10.2C11 6 13 3 16 4s1 5-2.5 7M13.8 12.5c4 .8 6.5 3.2 5 5.8s-5.3.3-6.6-3.5M10.3 13c-2.7 3-6.3 3.8-7.3 1s2.3-4.6 6.1-3.8"/></g>',
+ bed:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></g>',
+ kitchen:'<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 7h1M12 14h4"/></g>',
+ hob:'<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="3"/><circle cx="16" cy="10" r="2.2"/><circle cx="12" cy="16" r="1.8"/></g>',
+ oven:'<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 8h18"/><rect x="6" y="11" width="12" height="7" rx="1"/></g>',
+ wash:'<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M7 5.5h3"/></g>',
+ micro:'<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><rect x="5" y="8" width="10" height="8" rx="1"/><circle cx="18.5" cy="9.5" r="1"/><circle cx="18.5" cy="14" r="1"/></g>',
+ dish:'<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 7h16"/><circle cx="12" cy="14" r="4"/></g>',
+ coffee:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2"/><path d="M8 3v3M12 3v3"/></g>',
+ kettle:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h11l-1-11H7Z"/><path d="M8 9V7a4 4 0 0 1 8 0v2M17 11l3-2v4l-3 2"/></g>',
+ toast:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="9" width="18" height="11" rx="3"/><path d="M8 9V5h3v4M13 9V5h3v4"/></g>',
+ blend:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 3h10l-2 11H9Z"/><rect x="7" y="14" width="10" height="7" rx="1.5"/><circle cx="12" cy="17.5" r="1"/></g>',
+ juice:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 13h16"/><path d="M7 13a5 5 0 0 1 10 0"/><path d="M6 13l2 7h8l2-7"/></g>',
+ tv:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M8 21h8"/></g>',
+ rules:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 3h10l4 4v14H5Z"/><path d="M8 11h8M8 15h8M8 7h4"/></g>',
+ broom:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3l-3 9"/><path d="M7 12h8l2 9H5Z"/><path d="M9 16v5M13 16v5"/></g>',
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+ door:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M14 3H6v18h8"/><path d="M11 12h10M18 9l3 3-3 3"/></g>',
+ book:'<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19a2 2 0 0 1 2-2h13v4H6a2 2 0 0 1-2-2"/></g>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+ left:'<path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const C=(h,b)=>`<div class="card">${h?`<h3>${h}</h3>`:''}${b}</div>`;
+const UL=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const OL=a=>'<ol class="steps">'+a.map(x=>`<li>${x}</li>`).join('')+'</ol>';
+const AV=(b,t)=>`<div class="avis"><b>${b}</b>${t}</div>`;
+const NOTE=t=>`<p class="note">${t}</p>`;
+const VIDEO='https://youtu.be/xNDyOhmK2d0';
+const DESCARGA='https://drive.google.com/drive/folders/1BYswUJiX3B8zY7mzc6f2iGhRAMTJ7XTV?usp=sharing';
+const MAPS='https://maps.app.goo.gl/xfsD9PsrHJksBTgaA';
+const DUDAS='<p class="note">Si tienes alguna duda, escríbenos por <a href="https://wa.me/376662217">WhatsApp</a>.</p>';
+
+/* Datos: instrucciones de llegada de Isard D01 (bones-vacances/instrucciones-llegada/isard-d01.md),
+   hoja INFO PROPIEDADES y librito «ISARD D01 Castellano» (Canva). El código de la cerradura del piso NUNCA va aquí. */
+const F={
+llegada:{i:'pin',t:'Cómo llegar',s:'Dirección y horario',b:
+ `<div class="hrs"><div><b>Entrada</b><small>a partir de las</small><div class="t">16:00</div></div><div><b>Salida</b><small>hasta las</small><div class="t">11:00</div></div></div>`+
+ C('Dirección','<p>Camí Pont del Tarter 5<br>ISARD Home Residences<br>Bloque D · Planta 0 · Puerta 1<br>AD100 El Tarter</p><p style="margin-top:12px"><a class="btn" href="'+MAPS+'" target="_blank" rel="noopener">Abrir en Google Maps</a></p>')+
+ C('Al llegar',OL(['Abre la puerta de la calle con el código <b>A009691</b>.','Entra en el apartamento con el código de la cerradura que te enviamos en tus instrucciones de check-in (acaba en <b>#</b>).','Dentro del apartamento tienes el mando del parking.']))+
+ C('Mira el vídeo antes de llegar','<p>En el vídeo del check-in verás la entrada, el parking y cómo funciona todo.</p><p style="margin-top:12px"><a class="btn" href="'+VIDEO+'" target="_blank" rel="noopener">Ver el vídeo</a></p><p style="margin-top:10px"><a href="'+DESCARGA+'" target="_blank" rel="noopener">Descargar el vídeo y el librito</a> (útil si te quedas sin internet)</p>')},
+codigos:{i:'key',t:'Códigos',s:'Calle, spa y taquilla',b:
+ C('',`<table><tr><td>Puerta de la calle</td><td class="code">A009691</td></tr><tr><td>Apartamento</td><td>Te lo enviamos en tus instrucciones de check-in</td></tr><tr><td>Spa y guardaesquís</td><td class="code">4231</td></tr><tr><td>Taquilla nº 10</td><td class="code">1133</td></tr></table>`)},
+wifi:{i:'wifi',t:'Wifi',s:'Red y contraseña',b:
+ C('',`<table><tr><td>Red</td><td class="code">BonesVacances</td></tr><tr><td>Contraseña</td><td class="code">andorra123</td></tr></table>`)},
+parking:{i:'car',t:'Parking',s:'Plaza nº 6',b:
+ C('Tu plaza','<p>Plaza nº 6 (Bones Vacances). El mando del parking está dentro del apartamento.</p>'+UL(['Aparca solo en tu plaza.','No bloquees otras plazas ni aparques en zonas de paso, rampas o delante de puertas.','Deja el coche centrado dentro de la plaza.']))+
+ C('Para salir','<p>Puedes salir sin el mando: pulsa el botón que hay en el lado izquierdo de la puerta del parking (lo enseñamos al final del vídeo del check-in).</p>')+
+ AV('Al irte, deja el mando dentro del apartamento','Si se pierde, la sustitución cuesta 150 €.')},
+spa:{i:'spa',t:'Spa y gimnasio',s:'Planta baja, escalera C',b:
+ C('Qué hay','<p>Sauna, baño de vapor, piscina interior, gimnasio, vestuarios y duchas.</p><p>Horario: de 8:00 a 22:00 · Código de acceso: <b>4231</b></p><p>Las encontrarás en la planta baja, escalera C.</p>')+
+ C('Antes de entrar',UL(['Dúchate antes de entrar.','El bañador es obligatorio y el gorro, recomendable.','Lleva chanclas.','Los niños, siempre con un adulto.','No se permiten animales.','Usa las papeleras y no dejes nada.','No entres si estás en tratamiento por heridas o problemas de piel.']))+
+ NOTE('Las instalaciones del edificio son un extra gratuito y no forman parte de la reserva, así que no podemos garantizar que estén siempre disponibles. Los niños no pueden jugar en rellanos, pasillos ni garajes, ni ir solos en el ascensor (con un adulto, mayor de 12 años).')},
+ski:{i:'ski',t:'Guardaesquís',s:'Taquilla nº 10',b:
+ C('Tu taquilla','<p>Taquilla nº 10 · código <b>1133</b>. Al guardaesquís se entra con el código <b>4231</b>.</p>'+UL(['Para abrir: pon el código y gira a la derecha.','Para cerrar: gira a la izquierda y mueve los números para que no se vea el código.']))+
+ C('Directo a las pistas','<p>Entra y sal con las botas de esquí o snowboard siempre por el guardaesquís, en el lateral del edificio. Dentro hay una puerta que da a la calle y, al final de la calle, tienes el acceso a Grandvalira.</p>')},
+basura:{i:'trash',t:'Basura',s:'Entrada del parking',b:
+ C('','<p>Los contenedores están en la entrada del parking (te lo enseñamos en el vídeo del check-in). Separa bien los residuos y respeta las normas de reciclaje del edificio. ¡Gracias!</p>')},
+calefaccion:{i:'heat',t:'Calefacción',s:'Suelo radiante',b:
+ C('Suelo radiante','<p>La temperatura está programada entre 19 y 21 ºC. Es un sistema lento: cualquier cambio puede tardar varias horas en notarse.</p><p>Si quieres más o menos calor, escríbenos por WhatsApp y la cambiamos a distancia. En verano está apagada.</p>')+
+ C('Radiador del baño','<p>Funciona junto con el termostato del baño, así que no se regula por separado. Puedes colgar las toallas en él.</p>')},
+ventilador:{i:'fan',t:'Ventilador de techo',s:'Salón y habitación',b:
+ C('','<p>El panel está en la pared del salón o del dormitorio donde está el ventilador.</p>'+UL(['Para encenderlo, elige una velocidad: 1 es la más baja y 6 la más alta.','Para apagarlo, pulsa el botón de apagado.']))},
+pufs:{i:'bed',t:'Pufs cama',s:'Camas para niños',b:
+ C('','<p>Los pufs se convierten en camas individuales, solo para niños. Las sábanas y los edredones están en un paquete dentro del armario de la habitación principal.</p>'+OL(['Quita la funda.','Abre el puf y saca el colchón plegado.','Despliega la estructura tirando hacia los lados.','Extiende el colchón del todo.']))},
+cocina:{i:'kitchen',t:'Cocina',s:'Productos y cajones',b:
+ C('Productos de cortesía','<p>Tienes algunos productos básicos de limpieza y de cocina.</p>')+
+ AV('Trae sal y aceite si vas a cocinar','Por normativa del Departamento de Salud de Andorra, no podemos dejar alimentos en el apartamento entre estancias (tampoco sal ni aceite).')+
+ C('Los cajones','<p>Se abren con un clic. Para cerrarlos:</p>'+OL(['Empuja el cajón desde el centro.','Hazlo con un poco de firmeza, sin golpear.','Suéltalo y se cerrará solo, suavemente.'])+'<p style="margin-top:8px">En el vídeo del check-in lo enseñamos.</p>')},
+placa:{i:'hob',t:'Placa de inducción',s:'Siemens',b:
+ C('','<p>Solo funciona con una olla o sartén apta para inducción encima: sin ella no se enciende.</p>'+OL(['Enciende la placa con el botón ON/OFF.','Pon la olla o sartén sobre la zona.','Toca el símbolo de la zona que quieres usar.','Desliza el dedo por la escala para elegir el calor, del 1 (mínimo) al 9 (máximo).','Para apagar una zona, desliza hasta el 0.','Pulsa ON/OFF otra vez para apagarla del todo.'])+'<p style="margin-top:8px">La zona izquierda se controla con el panel izquierdo y la derecha con el derecho.</p>')+
+ C('Vídeo','<p><a href="https://www.youtube.com/watch?v=bRS4clm_0OE" target="_blank" rel="noopener">Vídeo de cómo se usa (en inglés)</a>. La primera parte, la del botón de la pared, no hace falta.</p>')},
+horno:{i:'oven',t:'Horno',s:'Siemens',b:
+ C('',OL(['Gira el mando izquierdo para elegir el modo de cocción.','Gira el mando derecho para elegir la temperatura. La luz se enciende mientras se calienta.','Si hace falta precalentar, espera a que la luz se apague.','Usa siempre recipientes aptos para horno.','Al terminar, pon los dos mandos en 0. El ventilador puede seguir unos minutos para enfriar el horno.'])+'<p style="margin-top:8px">Los mandos se esconden y salen al pulsarlos.</p>')},
+lavadora:{i:'wash',t:'Lavadora-secadora',s:'Beko',b:
+ C('',UL(['Para lavar y secar, elige uno de los programas en azul.','Para lavar solo, elige uno de los programas en gris.','Pon el detergente en el cajetín.','Para secar bien, no pases de 4 kg de ropa: el aire necesita espacio para circular.']))},
+micro:{i:'micro',t:'Microondas',s:'Siemens',b:
+ C('Cómo usarlo','<p>Elige la potencia, desliza el dedo por la barra para poner el tiempo y pulsa START. STOP lo detiene.</p>')+
+ C('Qué potencia usar',UL(['90: descongelar alimentos delicados.','180: descongelar y seguir cocinando.','360: carne, pescado o calentar alimentos delicados.','600: calentar y cocinar.','900: calentar líquidos.']))},
+lavavajillas:{i:'dish',t:'Lavavajillas',s:'Siemens',b:
+ C('',OL(['Abre la puerta.','Pulsa el botón de encendido, a la derecha.','Pon una pastilla (están en el cajón de los productos de limpieza).','Elige el programa en el panel.','Pulsa START.','Cierra la puerta y empezará solo.']))+
+ AV('El día que te vayas','Pon un programa a 60 ºC para dejar la vajilla limpia.')+
+ NOTE('Si sale el aviso de que falta abrillantador, no te preocupes: la pastilla ya lo lleva.')},
+cafetera:{i:'coffee',t:'Cafetera',s:'Nespresso Vertuo',b:
+ C('',OL(['Enciéndela. La luz parpadea mientras se calienta y se queda fija cuando está lista.','Llena el depósito de agua y colócalo.','Abre la tapa y pon una cápsula Vertuo con la parte redonda hacia abajo.','Cierra girando la palanca a la izquierda y pon una taza.','Pulsa el botón.','Al terminar, abre la tapa para que salga la cápsula.']))+
+ C('Cápsulas','<p>Te dejamos algunas de cortesía. Si se te acaban, puedes comprarlas en la tienda oficial de Nespresso en Andorra o pedírnoslas (0,52 € la cápsula).</p>')},
+hervidor:{i:'kettle',t:'Hervidor',s:'Smeg',b:
+ C('',OL(['Levanta el hervidor de la base.','Abre la tapa con el botón de arriba.','Llénalo de agua hasta MAX y cierra bien.','Ponlo otra vez sobre la base.','Baja la palanca para encenderlo. Se apaga solo cuando el agua hierve.']))+
+ NOTE('Solo agua (nada de leche), nunca vacío y sin meterlo en agua.')},
+tostadora:{i:'toast',t:'Tostadora',s:'Smeg',b:
+ C('',OL(['Enchúfala y pon el pan en las ranuras.','Elige el tostado (1 a 6) o un programa: recalentar, descongelar o bagel.','Baja la palanca. El pan sale solo al terminar.','Pulsa Stop si quieres pararla antes.']))+
+ NOTE('Solo para pan, sin objetos de metal. Desenchúfala antes de limpiarla.')},
+batidora:{i:'blend',t:'Batidora',s:'Smeg',b:
+ C('',OL(['Pon la jarra sobre la base.','Añade los ingredientes (máximo 1,5 l).','Cierra con la tapa y el vaso medidor.','Enchúfala: la luz roja indica que está lista.','Elige velocidad o programa, o usa PULSE.','Pulsa START. Al terminar, STOP, el mando en 0 y desenchúfala.']))},
+exprimidor:{i:'juice',t:'Exprimidor',s:'Smeg',b:
+ C('',OL(['Corta la fruta por la mitad.','Ponlo en una superficie estable y seca.','Abre el pico y pon un vaso debajo.','Aprieta la fruta sobre el cono y se pone en marcha.','Al terminar, levanta la fruta y sube el pico para que no gotee.']))},
+tv:{i:'tv',t:'Smart TV',s:'Netflix, YouTube…',b:
+ C('','<p>Tiene aplicaciones como Netflix, Prime Video, YouTube y Samsung TV Plus. Para las plataformas, entra con tu propia cuenta; para YouTube puedes usar el modo invitado. Se maneja con el mando inteligente o con la voz.</p>')+
+ AV('Antes de irte','Acuérdate de cerrar la sesión de tus cuentas.')},
+salida:{i:'door',t:'Salida',s:'Hasta las 11:00',b:
+ '<ol class="chk" id="chk">'+[
+  ['Saca la basura','A los contenedores de la entrada del parking.'],
+  ['No dejes comida ni platos sucios','Pon el lavavajillas a 60 ºC.'],
+  ['Revisa el apartamento y los armarios','No nos hacemos responsables de lo que se quede olvidado.'],
+  ['Deja el mando del parking dentro','Si se pierde, la sustitución cuesta 150 €.']
+ ].map(([t,m],n)=>`<li data-n="${n}" role="checkbox" aria-checked="false" tabindex="0"><span class="tx"><b>${t}</b><small>${m}</small></span><span class="bx">${svg('check')}</span></li>`).join('')+'</ol>'+
+ NOTE('Si te vas antes de lo previsto, avísanos, que así nos organizamos mejor. ¡Gracias! 😊')},
+normas:{i:'rules',t:'Normas de la casa',s:'Para todos',b:
+ C('',UL(['No se puede fumar.','No se admiten mascotas.','No se permiten fiestas ni eventos.','Haz el menor ruido posible de 23:00 a 8:00.','No superes el número de personas de la reserva.']))+
+ NOTE('Si no se cumplen las normas o hay daños, se descontará del depósito. Si te molesta el ruido fuera de horario, puedes avisar a la policía (110).')},
+limpieza:{i:'broom',t:'Limpieza extra',s:'Si la necesitas',b:
+ C('','<p>La estancia incluye la limpieza antes de tu llegada. Al ser un alojamiento turístico, no hay limpieza diaria.</p><p>Si quieres una limpieza extra (cambio de sábanas y toallas, limpieza general), escríbenos por WhatsApp y te decimos precio, disponibilidad y horario.</p>')},
+telefonos:{i:'phone',t:'Teléfonos útiles',s:'Emergencias',b:
+ C('',`<table><tr><td>Emergencias</td><td class="code">112</td></tr><tr><td>Policía</td><td class="code">110</td></tr><tr><td>Bomberos</td><td class="code">118</td></tr><tr><td>Médicos</td><td class="code">116</td></tr><tr><td>Información</td><td class="code">111</td></tr><tr><td>Aida y Edu (WhatsApp)</td><td class="code"><a href="https://wa.me/376662217">+376 662 217</a></td></tr></table>`)+
+ C('Para moverte','<p>Apps útiles para el autobús: CityXerpa y Moovit.</p>')},
+recomendaciones:{i:'star',t:'Recomendaciones',s:'Comer y descubrir',b:
+ C('Restaurantes',UL(['<b>La Ovella Negra</b>: restaurante de montaña precioso, ideal después de un paseo por el Valle de Incles.','<b>Lamont</b>: para una fondue, raclette u otros platos de montaña.','<b>Manacor</b>: buena relación calidad-precio y raciones generosas. Prueba las carnes.','<b>KAO Soldeu</b>: cocina china de calidad en un ambiente elegante.']))+
+ C('Qué hacer',UL(['<b>Grandvalira</b>: una de las estaciones de esquí más grandes de los Pirineos.','<b>Caldea</b>: spa termal con aguas termales.','<b>Naturland y MontMagic</b>: parques de aventura, ideales con niños.','<b>Puente tibetano y Mirador del Quer</b>: vistas impresionantes.','<b>Senderismo</b>: Valle de Incles, Lagos de Tristaina y Lago de Engolasters.','<b>Avenida Meritxell</b> (Andorra la Vella): para ir de tiendas.']))},
+reclamaciones:{i:'book',t:'Hoja de reclamaciones',s:'Oficial',b:
+ C('','<p>Como exige la ley en Andorra, tienes acceso a la hoja de reclamaciones oficial en <a href="https://webapps.govern.ad/reclamacions/?id=es" target="_blank" rel="noopener">webapps.govern.ad/reclamacions</a>.</p><p>Si algo no va bien, escríbenos antes, que te ayudamos encantados.</p>')}
+};
+const GROUPS=[
+ ['Tu llegada',['llegada','codigos','wifi','parking']],
+ ['El edificio',['spa','ski','basura']],
+ ['El apartamento',['calefaccion','ventilador','pufs','cocina']],
+ ['Electrodomésticos',['placa','horno','lavadora','micro','lavavajillas','cafetera','hervidor','tostadora','batidora','exprimidor','tv']],
+ ['Información',['salida','normas','limpieza','telefonos','recomendaciones','reclamaciones']]
+];
+const tile=k=>{const f=F[k];return `<a class="tile${k==='llegada'?' big':''}" href="#${k}">${svg(f.i)}<span>${f.t}<small>${f.s}</small></span></a>`};
+document.getElementById('groups').innerHTML=GROUPS.map(([h,ks])=>`<section class="group"><h2>${h}</h2><div class="grid">${ks.map(tile).join('')}</div></section>`).join('');
+const home=document.getElementById('home'),fi=document.getElementById('ficha');
+let lastY=0;
+function show(){
+ const k=location.hash.slice(1);
+ if(F[k]){
+  if(!home.hidden)lastY=scrollY;
+  const f=F[k];
+  fi.innerHTML=`<button class="back" type="button">${svg('left')} Volver</button><div class="fhead">${svg(f.i)}<h2>${f.t}</h2></div>${f.b}${k!=='salida'&&k!=='telefonos'&&k!=='codigos'&&k!=='wifi'?DUDAS:''}`;
+  fi.querySelector('.back').onclick=()=>{history.pushState('','',location.pathname+location.search);show()};
+  home.hidden=true;fi.hidden=false;scrollTo(0,0);
+  const chk=fi.querySelector('#chk');
+  if(chk){
+   const saved=JSON.parse(localStorage.getItem('bv-d01-chk')||'[]');
+   chk.querySelectorAll('li').forEach(li=>{
+    const n=+li.dataset.n;
+    const set=v=>{li.classList.toggle('ok',v);li.setAttribute('aria-checked',v)};
+    set(saved.includes(n));
+    const tog=()=>{const s=new Set(JSON.parse(localStorage.getItem('bv-d01-chk')||'[]'));s.has(n)?s.delete(n):s.add(n);localStorage.setItem('bv-d01-chk',JSON.stringify([...s]));set(s.has(n))};
+    li.onclick=tog;li.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tog()}};
+   });
+  }
+ }else{fi.hidden=true;home.hidden=false;scrollTo(0,lastY)}
+}
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
