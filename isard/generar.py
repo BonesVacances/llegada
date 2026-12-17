@@ -7,7 +7,7 @@ hoja INFO PROPIEDADES y los libritos de cada piso (Canva / PDF en Drive).
 El código de la cerradura del piso NO va nunca aquí (regla de Aida).
 Idiomas: los 5 del librito (CA, ES, EN, FR, PT), Aida 14 dic 2026.
 """
-import json, pathlib, html, base64, sys
+import json, pathlib, html, base64, sys, re
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import variantes
 
@@ -65,6 +65,10 @@ PISOS = {
         video="https://youtu.be/8G-MP8l8jHM", descarga="https://drive.google.com/drive/folders/1bRSb2FnM9N_sQ0LWfS75p5UOu8PXJcip?usp=sharing",
         plaza="", taquilla="7", taq_codigo="2343", wifi=('BonesVacances', 'andorra123'), lavadora="AEG",
         apartamento=['calefaccion', 'ventilador', 'cocina'], electro=['placa', 'horno', 'lavadora', 'secadora', 'micro', 'lavavajillas', 'cafetera', 'hervidor', 'tostadora', 'exprimidor', 'batidora'], box='43', cargador=True, marcas={'hervidor': 'Breville', 'tostadora': 'Moulinex', 'exprimidor': 'Create', 'batidora': 'Vitamix'}),
+    "d32": dict(nombre="Isard D32", hut="HUT1-008360", bloque="D", planta="3", puerta="2",
+        video="@@NOVIDEO@@", descarga="@@NOVIDEO@@",
+        plaza="1", taquilla="51", taq_codigo="4433", wifi=None, lavadora="",
+        apartamento=['calefaccion', 'cocina'], electro=[]),
     "c12": dict(nombre="Isard C12", hut="HUT1-008356", bloque="C", planta="1", puerta="2",
         video="https://youtube.com/shorts/PmRUi7QV-Xc?feature=share", descarga="https://drive.google.com/drive/folders/16oc1XRP58gSRn3uNpgifKkdeHvadVz1d?usp=drive_link",
         plaza="4", taquilla="4", taq_codigo="2313", wifi=('BonesVacances', 'andorra123'), lavadora="Beko",
@@ -612,11 +616,17 @@ GRUPOS = lambda d: [["llegada", "codigos", "wifi", "parking"], ["spa", "ski", "b
 def generar(clave, d):
     datos = {}
     for code, _, fn in IDIOMAS:
-        U, F = fn(d)
+        U, F = fn(dict(d, wifi=d["wifi"] or ("", "")))
         variantes.aplicar(code, d, F, dict(C=C, P=P, UL=UL, OL=OL, AV=AV, NOTE=NOTE))
+        if d["video"] == "@@NOVIDEO@@":  # sin vídeo todavía: fuera la tarjeta del vídeo
+            t, sb, b = F["llegada"]
+            F["llegada"] = (t, sb, re.sub(r'<div class="card"><h3>[^<]*</h3><p>[^<]*</p><p class="bt"><a class="btn" href="@@NOVIDEO@@".*?</div>', "", b))
+            assert "@@NOVIDEO@@" not in F["llegada"][2]
+        if d["wifi"] is None:
+            F.pop("wifi")
         datos[code] = dict(
             ui={k: v for k, v in U.items() if k != "groups"},
-            groups=[[U["groups"][i], ks] for i, ks in enumerate(GRUPOS(d))],
+            groups=[[U["groups"][i], [k for k in ks if k in F]] for i, ks in enumerate(GRUPOS(d)) if any(k in F for k in ks)],
             f={k: dict(i=ICON[k], t=t, s=s, b=b) for k, (t, s, b) in F.items()},
         )
     pagina = (PLANTILLA
