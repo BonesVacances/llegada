@@ -127,7 +127,7 @@ def es(d):
         C("Directo a las pistas", P("Entra y sal con las botas de esquí o snowboard siempre por el guardaesquís, en el lateral del edificio. Dentro hay una puerta que da a la calle y, al final de la calle, tienes el acceso a Grandvalira."))),
      "basura": ("Basura", "Entrada del parking", C("", P("Los contenedores están en la entrada del parking (te lo enseñamos en el vídeo del check-in). Separa bien los residuos y respeta las normas de reciclaje del edificio. ¡Gracias!"))),
      "calefaccion": ("Calefacción", "Suelo radiante",
-        C("Suelo radiante", P("La temperatura está programada entre 19 y 21 ºC. Es un sistema lento: cualquier cambio puede tardar varias horas en notarse.", "Si quieres más o menos calor, escríbenos por WhatsApp y la cambiamos a distancia. En verano está apagada.")) +
+        C("Suelo radiante", P("La temperatura está programada a unos 21 ºC. Es un sistema lento: cualquier cambio puede tardar varias horas en notarse.", "Si quieres más o menos calor, escríbenos por WhatsApp y la cambiamos a distancia. En verano está apagada.")) +
         C("Radiador del baño", P("Funciona junto con el termostato del baño, así que no se regula por separado. Puedes colgar las toallas en él."))),
      "ventilador": ("Ventilador de techo", "Salón y habitación",
         C("", P("El panel está en la pared del salón o del dormitorio donde está el ventilador.") + UL(["Para encenderlo, elige una velocidad: 1 es la más baja y 6 la más alta.", "Para apagarlo, pulsa el botón de apagado."]))),
@@ -229,7 +229,7 @@ def ca(d):
         C("Directe a les pistes", P("Entra i surt amb les botes d'esquí o de snowboard sempre pel guardaesquís, al lateral de l'edifici. A dins hi ha una porta que dona al carrer i, al final del carrer, tens l'accés a Grandvalira."))),
      "basura": ("Escombraries", "Entrada del pàrquing", C("", P("Els contenidors són a l'entrada del pàrquing (t'ho ensenyem al vídeo del check-in). Separa bé els residus i respecta les normes de reciclatge de l'edifici. Gràcies!"))),
      "calefaccion": ("Calefacció", "Terra radiant",
-        C("Terra radiant", P("La temperatura està programada entre 19 i 21 ºC. És un sistema lent: qualsevol canvi pot trigar unes quantes hores a notar-se.", "Si vols més o menys escalfor, escriu-nos per WhatsApp i la canviem a distància. A l'estiu està apagada.")) +
+        C("Terra radiant", P("La temperatura està programada a uns 21 ºC. És un sistema lent: qualsevol canvi pot trigar unes quantes hores a notar-se.", "Si vols més o menys escalfor, escriu-nos per WhatsApp i la canviem a distància. A l'estiu està apagada.")) +
         C("Radiador del bany", P("Funciona juntament amb el termòstat del bany, així que no es regula per separat. Hi pots penjar les tovalloles."))),
      "ventilador": ("Ventilador de sostre", "Menjador i habitació",
         C("", P("El panell és a la paret del menjador o de l'habitació on hi ha el ventilador.") + UL(["Per encendre'l, tria una velocitat: l'1 és la més baixa i el 6, la més alta.", "Per apagar-lo, prem el botó d'apagar."]))),
@@ -331,7 +331,7 @@ def en(d):
         C("Straight to the slopes", P("Always come and go in ski or snowboard boots through the ski room, on the side of the building. Inside there's a door straight onto the street, and at the end of the street you'll find the way into Grandvalira."))),
      "basura": ("Rubbish", "Car park entrance", C("", P("The bins are at the entrance to the car park (we show you in the check-in video). Please sort your rubbish and follow the building's recycling rules. Thank you!"))),
      "calefaccion": ("Heating", "Underfloor heating",
-        C("Underfloor heating", P("The temperature is set between 19 and 21 ºC. It's a slow system, so any change can take a few hours to notice.", "If you'd like it warmer or cooler, message us on WhatsApp and we'll change it remotely. It's switched off in summer.")) +
+        C("Underfloor heating", P("The temperature is set to around 21 ºC. It's a slow system, so any change can take a few hours to notice.", "If you'd like it warmer or cooler, message us on WhatsApp and we'll change it remotely. It's switched off in summer.")) +
         C("Bathroom radiator", P("It works together with the bathroom thermostat, so it can't be adjusted on its own. Feel free to hang your towels on it."))),
      "ventilador": ("Ceiling fan", "Living room and bedroom",
         C("", P("The control panel is on the wall of the living room or bedroom where the fan is.") + UL(["To turn it on, pick a speed: 1 is the lowest and 6 the highest.", "To turn it off, press the off button."]))),
@@ -433,7 +433,7 @@ def fr(d):
         C("Direct aux pistes", P("Entrez et sortez toujours en chaussures de ski ou de snowboard par le local à skis, sur le côté de l'immeuble. À l'intérieur, une porte donne directement sur la rue et, au bout de la rue, vous trouverez l'accès à Grandvalira."))),
      "basura": ("Poubelles", "Entrée du parking", C("", P("Les conteneurs se trouvent à l'entrée du parking (on vous le montre dans la vidéo d'arrivée). Merci de bien trier vos déchets et de respecter les règles de recyclage de l'immeuble !"))),
      "calefaccion": ("Chauffage", "Chauffage au sol",
-        C("Chauffage au sol", P("La température est programmée entre 19 et 21 ºC. C'est un système lent : un changement peut mettre plusieurs heures à se faire sentir.", "Si vous voulez plus ou moins de chaleur, écrivez-nous sur WhatsApp et nous la réglons à distance. Il est éteint en été.")) +
+        C("Chauffage au sol", P("La température est programmée à environ 21 ºC. C'est un système lent : un changement peut mettre plusieurs heures à se faire sentir.", "Si vous voulez plus ou moins de chaleur, écrivez-nous sur WhatsApp et nous la réglons à distance. Il est éteint en été.")) +
         C("Radiateur de la salle de bain", P("Il fonctionne avec le thermostat de la salle de bain, il ne se règle donc pas séparément. Vous pouvez y suspendre vos serviettes."))),
      "ventilador": ("Ventilateur de plafond", "Salon et chambre",
         C("", P("Le panneau de commande est sur le mur du salon ou de la chambre où se trouve le ventilateur.") + UL(["Pour l'allumer, choisissez une vitesse : 1 est la plus basse et 6 la plus haute.", "Pour l'éteindre, appuyez sur le bouton d'arrêt."]))),
@@ -535,7 +535,7 @@ def pt(d):
         C("Direto às pistas", P("Entra e sai com as botas de esqui ou snowboard sempre pela sala de esquis, na lateral do edifício. Lá dentro há uma porta que dá para a rua e, ao fundo da rua, tens o acesso a Grandvalira."))),
      "basura": ("Lixo", "Entrada da garagem", C("", P("Os contentores estão na entrada da garagem (mostramos no vídeo do check-in). Separa bem o lixo e respeita as regras de reciclagem do edifício. Obrigado!"))),
      "calefaccion": ("Aquecimento", "Piso radiante",
-        C("Piso radiante", P("A temperatura está programada entre 19 e 21 ºC. É um sistema lento: qualquer mudança pode demorar várias horas a notar-se.", "Se quiseres mais ou menos calor, escreve-nos pelo WhatsApp e mudamos à distância. No verão está desligado.")) +
+        C("Piso radiante", P("A temperatura está programada para cerca de 21 ºC. É um sistema lento: qualquer mudança pode demorar várias horas a notar-se.", "Se quiseres mais ou menos calor, escreve-nos pelo WhatsApp e mudamos à distância. No verão está desligado.")) +
         C("Radiador da casa de banho", P("Funciona em conjunto com o termóstato da casa de banho, por isso não se regula à parte. Podes pendurar as toalhas nele."))),
      "ventilador": ("Ventoinha de teto", "Sala e quarto",
         C("", P("O painel está na parede da sala ou do quarto onde está a ventoinha.") + UL(["Para ligar, escolhe uma velocidade: 1 é a mais baixa e 6 a mais alta.", "Para desligar, carrega no botão de desligar."]))),

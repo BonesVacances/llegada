@@ -30,6 +30,10 @@ def aplicar(code, d, F, h):
         F["lavadora"] = (t["lav"][0], "AEG", C("", OL(t["lav"][1])) + C(t["lav"][2], UL(t["lav"][3])))
         F["secadora"] = (t["sec"][0], "AEG", C("", OL(t["sec"][1])) + C(t["sec"][2], UL(t["sec"][3])))
 
+    t = T["termo"]
+    tit, sub, cuerpo = F["calefaccion"]
+    F["calefaccion"] = (tit, sub, cuerpo + C(t[0], P(t[1], t[2]) + OL(t[3])))
+
     marcas = d.get("marcas", {})
     for k, marca in marcas.items():
         tit, _, cuerpo = F[k]
@@ -44,6 +48,7 @@ def aplicar(code, d, F, h):
 
 TEXTOS = {
  "es": dict(
+    termo=('El termostato', 'Tienes un termostato en cada habitación. Los dejamos bloqueados a unos 21 ºC. Si quieres otra temperatura, escríbenos y la cambiamos a distancia.', 'Si es muy tarde y no te contestamos, puedes cambiarla tú:', ['Mantén pulsado unos segundos el botón de información, hasta que desaparezca el candado.', 'Con + y − elige la temperatura.', 'Vuelve a pulsar el mismo botón para guardarla.']),
     sofa=("Sofá cama", "Cómo abrirlo",
           "Para abrirlo, tira del respaldo del sofá hacia ti.",
           "Si tienes dudas, escríbenos y te ayudamos.",
@@ -72,6 +77,7 @@ TEXTOS = {
              "Al terminar, baja la velocidad y apágala. Para limpiarla, bátela 30 segundos con agua tibia y una gota de jabón."],
  ),
  "ca": dict(
+    termo=('El termòstat', 'Tens un termòstat a cada habitació. Els deixem bloquejats a uns 21 ºC. Si vols una altra temperatura, escriu-nos i la canviem a distància.', 'Si és molt tard i no et responem, la pots canviar tu:', ["Mantén premut uns segons el botó d'informació, fins que desaparegui el cadenat.", 'Amb + i − tria la temperatura.', 'Torna a prémer el mateix botó per desar-la.']),
     sofa=("Sofà llit", "Com obrir-lo",
           "Per obrir-lo, estira el respatller del sofà cap a tu.",
           "Si tens dubtes, escriu-nos i t'ajudem.",
@@ -100,6 +106,7 @@ TEXTOS = {
              "Quan acabis, abaixa la velocitat i apaga-la. Per netejar-la, bat-la 30 segons amb aigua tèbia i una gota de sabó."],
  ),
  "en": dict(
+    termo=('The thermostat', "There's a thermostat in each room. We keep them locked at around 21 ºC. If you'd like a different temperature, message us and we'll change it remotely.", "If it's late and we don't reply, you can change it yourself:", ['Press and hold the information button for a few seconds, until the padlock disappears.', 'Use + and − to choose the temperature.', 'Press the same button again to save it.']),
     sofa=("Sofa bed", "How to open it",
           "To open it, pull the back of the sofa towards you.",
           "If you're not sure, just message us and we'll help.",
@@ -128,6 +135,7 @@ TEXTOS = {
              "When you're done, lower the speed and switch it off. To clean it, blend warm water with a drop of soap for 30 seconds."],
  ),
  "fr": dict(
+    termo=('Le thermostat', 'Il y a un thermostat dans chaque pièce. On les laisse verrouillés à environ 21 ºC. Pour une autre température, écris-nous et on la change à distance.', "S'il est tard et qu'on ne répond pas, tu peux la changer toi-même :", ["Maintiens le bouton d'information appuyé quelques secondes, jusqu'à ce que le cadenas disparaisse.", 'Choisis la température avec + et −.', "Appuie de nouveau sur le même bouton pour l'enregistrer."]),
     sofa=("Canapé-lit", "Comment l'ouvrir",
           "Pour l'ouvrir, tire le dossier du canapé vers toi.",
           "Si tu as un doute, écris-nous et on t'aide.",
@@ -156,6 +164,7 @@ TEXTOS = {
              "À la fin, baisse la vitesse et éteins-le. Pour le nettoyer, mixe 30 secondes de l'eau tiède avec une goutte de savon."],
  ),
  "pt": dict(
+    termo=('O termóstato', 'Tens um termóstato em cada quarto. Deixamo-los bloqueados a cerca de 21 ºC. Se quiseres outra temperatura, escreve-nos e mudamos à distância.', 'Se for muito tarde e não te respondermos, podes mudá-la tu:', ['Mantém carregado o botão de informação uns segundos, até o cadeado desaparecer.', 'Com + e − escolhe a temperatura.', 'Volta a carregar no mesmo botão para a guardar.']),
     sofa=("Sofá-cama", "Como abrir",
           "Para o abrir, puxa o encosto do sofá na tua direção.",
           "Se tiveres dúvidas, escreve-nos e ajudamos.",
