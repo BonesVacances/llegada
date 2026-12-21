@@ -67,7 +67,7 @@ PISOS = {
         apartamento=['calefaccion', 'ventilador', 'cocina'], electro=['placa', 'horno', 'lavadora', 'secadora', 'micro', 'lavavajillas', 'cafetera', 'hervidor', 'tostadora', 'exprimidor', 'batidora'], box='43', cargador=True, marcas={'hervidor': 'Breville', 'tostadora': 'Moulinex', 'exprimidor': 'Create', 'batidora': 'Vitamix'}),
     "d32": dict(nombre="Isard D32", hut="HUT1-008360", bloque="D", planta="3", puerta="2",
         video="@@NOVIDEO@@", descarga="@@NOVIDEO@@",
-        plaza="1", taquilla="51", taq_codigo="4433", wifi=None, lavadora="",
+        plaza="1", taquilla="51", taq_codigo="4433", wifi=("BonesVacances", "andorra123"), lavadora="",
         apartamento=['calefaccion', 'cocina'], electro=[]),
     "c12": dict(nombre="Isard C12", hut="HUT1-008356", bloque="C", planta="1", puerta="2",
         video="https://youtube.com/shorts/PmRUi7QV-Xc?feature=share", descarga="https://drive.google.com/drive/folders/16oc1XRP58gSRn3uNpgifKkdeHvadVz1d?usp=drive_link",
